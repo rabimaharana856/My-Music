@@ -1,0 +1,18 @@
+name: My Music APK
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: chmod +x gradlew && ./gradlew assembleDevDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyMusic
+          path: app/build/outputs/apk/dev/debug/*.apk
